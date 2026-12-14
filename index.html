@@ -1,0 +1,2377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building Interactive Websites with AI — Open Class Interactive Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-fill: #DAE9F7;
+      --brand-fill-soft: #EEF5FC;
+      --brand-primary: #1B4F82;
+      --brand-primary-hover: #133B63;
+      --brand-accent: #2563EB;
+      --bg: #F5F8FC;
+      --surface: #FFFFFF;
+      --border: #C8DCF0;
+      --ink: #112233;
+      --muted: #4A607A;
+      --success-bg: #E6F4EA;
+      --success-ink: #137333;
+      --success-border: #A8DAB5;
+      --warn-bg: #FEF7E0;
+      --warn-ink: #B06000;
+      --danger-bg: #FCE8E6;
+      --danger-ink: #C5221F;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 8px rgba(17, 34, 51, 0.06), 0 1px 2px rgba(17, 34, 51, 0.04);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: "TH Sarabun PSK", "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 17px;
+    }
+
+    /* Thailand Bilingual Support Toggle */
+    body.hide-th .th-sub {
+      display: none !important;
+    }
+
+    .th-sub {
+      display: block;
+      font-size: 0.92em;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    span.th-sub {
+      display: inline;
+      margin-left: 6px;
+      margin-top: 0;
+    }
+
+    /* Top App Header */
+    .app-header {
+      background: var(--brand-fill);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(17, 34, 51, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .course-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--brand-primary);
+      border: 1px solid var(--border);
+    }
+
+    .badge-accent {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border-color: var(--brand-primary);
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle-btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brand-primary);
+      background: var(--surface);
+      color: var(--brand-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .lang-toggle-btn:hover {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    .lang-toggle-btn:focus-visible {
+      outline: 2px solid var(--brand-accent);
+      outline-offset: 2px;
+    }
+
+    /* Main Navigation Bar */
+    .main-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+      display: flex;
+      gap: var(--space-2);
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 16px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .nav-tab:hover {
+      color: var(--brand-primary);
+      background: var(--brand-fill-soft);
+    }
+
+    .nav-tab.active {
+      color: var(--brand-primary);
+      border-bottom-color: var(--brand-primary);
+      background: var(--brand-fill-soft);
+    }
+
+    .nav-tab:focus-visible {
+      outline: 2px solid var(--brand-accent);
+      outline-offset: -2px;
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-6);
+    }
+
+    .module-panel {
+      display: none;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .module-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headers & Cards */
+    .section-banner {
+      background: var(--brand-fill);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+
+    .section-banner h2 {
+      margin: 0 0 6px 0;
+      font-size: 24px;
+      color: var(--ink);
+    }
+
+    .section-banner p {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+
+    .card-title {
+      margin: 0 0 var(--space-3) 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: var(--space-4);
+    }
+
+    /* Buttons */
+    .btn {
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--brand-primary);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--brand-fill);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--brand-accent);
+      outline-offset: 2px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      background: var(--surface);
+    }
+
+    th {
+      background: var(--brand-fill);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--brand-fill-soft);
+    }
+
+    /* Interactive Loop Simulator (User Action -> System Response -> Feedback) */
+    .loop-diagram {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+
+    .loop-step {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      background: var(--brand-fill-soft);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .loop-step.active-step {
+      border-color: var(--brand-primary);
+      background: var(--brand-fill);
+      box-shadow: 0 4px 12px rgba(27, 79, 130, 0.15);
+    }
+
+    .loop-step-num {
+      display: inline-block;
+      background: var(--brand-primary);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sim-output-box {
+      margin-top: var(--space-4);
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--brand-primary);
+    }
+
+    /* Sandbox 5 Interactive Elements Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+      background: var(--brand-fill-soft);
+      padding: var(--space-2);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .sub-tab-btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      flex: 1 1 auto;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .sub-tab-btn:hover {
+      background: var(--brand-fill);
+    }
+
+    .sub-tab-btn.active {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    .sandbox-pane {
+      display: none;
+    }
+
+    .sandbox-pane.active {
+      display: block;
+    }
+
+    /* Carousel Demo */
+    .carousel-box {
+      position: relative;
+      background: #182635;
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: var(--space-6);
+      text-align: center;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+
+    .dot-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .carousel-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      background: #DAE9F7;
+      transform: scale(1.2);
+    }
+
+    /* Accordion Demo */
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-2);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .accordion-header {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-weight: 700;
+      padding: 14px 18px;
+      background: var(--brand-fill-soft);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--ink);
+    }
+
+    .accordion-header:hover {
+      background: var(--brand-fill);
+    }
+
+    .accordion-body {
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+      display: none;
+      background: var(--surface);
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    /* Interactive Cards Demo */
+    .interactive-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .interactive-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(27, 79, 130, 0.14);
+      border-color: var(--brand-primary);
+    }
+
+    .interactive-card-details {
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px dashed var(--border);
+      display: none;
+      font-size: 15px;
+    }
+
+    .interactive-card.expanded .interactive-card-details {
+      display: block;
+    }
+
+    /* Matching Practice */
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-3);
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    select, input[type="text"], textarea {
+      width: 100%;
+      font: inherit;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      outline: 2px solid var(--brand-accent);
+      border-color: var(--brand-primary);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .form-group {
+      margin-bottom: var(--space-4);
+    }
+
+    .prompt-output {
+      background: #101F2E;
+      color: #EAF3FC;
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      font-family: monospace;
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.5;
+      border: 1px solid var(--brand-primary);
+    }
+
+    /* MUSIC WORLD Prototype (Dark Modern Music Theme per Lesson Plan Section 5) */
+    .mw-wrapper {
+      background: #0F1016;
+      color: #F3F4F6;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid #2E2B3F;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .mw-header {
+      background: rgba(20, 21, 31, 0.95);
+      border-bottom: 1px solid #2D2A42;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mw-logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #C084FC;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mw-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mw-nav-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #D1D5DB;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mw-nav-btn:hover, .mw-nav-btn.active {
+      background: #7C3AED;
+      color: #FFFFFF;
+    }
+
+    .mw-section {
+      padding: 32px 24px;
+      border-bottom: 1px solid #252736;
+    }
+
+    .mw-hero {
+      background: linear-gradient(135deg, #1E1B4B 0%, #3B0764 55%, #111827 100%);
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .mw-hero h3 {
+      font-size: 32px;
+      margin: 0 0 12px 0;
+      color: #FFFFFF;
+      letter-spacing: 1px;
+    }
+
+    .mw-hero p {
+      max-width: 640px;
+      margin: 0 auto 24px auto;
+      color: #E5E7EB;
+    }
+
+    .mw-btn {
+      font: inherit;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #9333EA, #EC4899);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .mw-btn:hover {
+      transform: scale(1.03);
+      opacity: 0.95;
+    }
+
+    .mw-card {
+      background: #1A1C26;
+      border: 1px solid #2E3244;
+      border-radius: 10px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mw-card:hover {
+      border-color: #A855F7;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(168, 85, 247, 0.2);
+    }
+
+    .mw-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(168, 85, 247, 0.2);
+      color: #D8B4FE;
+      margin-bottom: 8px;
+    }
+
+    .mw-art-thumb {
+      height: 110px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      background: linear-gradient(135deg, #312E81, #701A75);
+    }
+
+    /* Checklist & Status Messages */
+    .status-banner {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      margin-top: var(--space-3);
+    }
+
+    .status-success {
+      background: var(--success-bg);
+      color: var(--success-ink);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      background: var(--brand-fill-soft);
+      cursor: pointer;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      margin-top: 5px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header using Lesson Plan Brand Color #DAE9F7 and TH Sarabun PSK -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-title-group">
+        <div class="course-pill-row">
+          <span class="badge badge-accent">Open Class EMI Self-Study Portal</span>
+          <span class="badge">Course: Website Creation (การสร้างเว็บไซต์)</span>
+          <span class="badge">Grade 9 / M.3 (มัธยมศึกษาปีที่ 3)</span>
+          <span class="badge">Unit: Personal Website Development (2 Periods / 100 Mins)</span>
+        </div>
+        <h1 class="app-title">
+          Building Interactive Websites with AI
+          <span class="th-sub">การสร้างเว็บไซต์เชิงโต้ตอบด้วย AI — สื่อการเรียนรู้เชิงโต้ตอบสำหรับผู้เรียนศึกษาและฝึกปฏิบัติด้วยตนเอง</span>
+        </h1>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="lang-toggle-btn" id="toggleLangBtn" aria-pressed="true">
+          <span>🌐 Thai Subtitle Support: ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top-level Lesson Modules Navigation -->
+    <nav class="main-nav" aria-label="Lesson Modules">
+      <div class="nav-container">
+        <button type="button" class="nav-tab active" data-module="mod-overview">
+          <span>1. Lesson Overview & Concepts</span>
+          <span class="th-sub">สาระสำคัญ & แนวคิดหลัก</span>
+        </button>
+        <button type="button" class="nav-tab" data-module="mod-elements">
+          <span>2. 5 Interactive Elements Lab</span>
+          <span class="th-sub">ฝึกปฏิบัติองค์ประกอบเชิงโต้ตอบ 5 รูปแบบ</span>
+        </button>
+        <button type="button" class="nav-tab" data-module="mod-prompt">
+          <span>3. AI Prompt Builder & Planner</span>
+          <span class="th-sub">ฝึกเขียน Prompt & ออกแบบเว็บไซต์</span>
+        </button>
+        <button type="button" class="nav-tab" data-module="mod-musicworld">
+          <span>4. "MUSIC WORLD" Live Prototype</span>
+          <span class="th-sub">เว็บไซต์ต้นแบบ MUSIC WORLD (7 ส่วนครบถ้วน)</span>
+        </button>
+        <button type="button" class="nav-tab" data-module="mod-googlesites">
+          <span>5. Google Sites & Self-Evaluation</span>
+          <span class="th-sub">การพัฒนาจริง & เกณฑ์การประเมิน</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== MODULE 1: OVERVIEW & CORE CONCEPTS ==================== -->
+    <section id="mod-overview" class="module-panel active">
+      <div class="section-banner">
+        <h2>Part 1 & 2: Core Concept & Learning Objectives (สาระสำคัญและจุดประสงค์การเรียนรู้)</h2>
+        <p>
+          <strong>Key Idea (แนวคิดสำคัญของบทเรียน):</strong> Good website design does not focus only on visual beauty or presenting static information; it must also create a great <strong>User Experience (UX)</strong> and foster active <strong>User Engagement</strong>.
+          <span class="th-sub">การออกแบบเว็บไซต์ที่ดีไม่ได้มุ่งเน้นเพียงความสวยงามหรือการนำเสนอข้อมูล แต่ต้องคำนึงถึงการสร้างประสบการณ์ที่ดีและการมีส่วนร่วมของผู้ใช้งานด้วย</span>
+        </p>
+      </div>
+
+      <!-- K-P-A Learning Objectives -->
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="card-title">Knowledge (ด้านความรู้ - K)</h3>
+          <ul>
+            <li>
+              Explain the meaning and characteristics of an <strong>Interactive Website</strong>.
+              <span class="th-sub">อธิบายความหมายและลักษณะของเว็บไซต์เชิงโต้ตอบได้</span>
+            </li>
+            <li>
+              Classify types of <strong>Interactive Elements</strong> and explain how they work.
+              <span class="th-sub">จำแนกรูปแบบขององค์ประกอบเชิงโต้ตอบและอธิบายการทำงานได้</span>
+            </li>
+            <li>
+              Explain the role of <strong>Generative AI</strong> in designing and prototyping websites.
+              <span class="th-sub">อธิบายบทบาทของ AI ในการช่วยออกแบบและสร้างต้นแบบเว็บไซต์ได้</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Process / Skills (ด้านทักษะ - P)</h3>
+          <ul>
+            <li>
+              Analyze and select suitable Interactive Elements for your webpage content and goals.
+              <span class="th-sub">วิเคราะห์และเลือกองค์ประกอบเชิงโต้ตอบให้เหมาะสมกับเนื้อหาและวัตถุประสงค์ของเว็บเพจได้</span>
+            </li>
+            <li>
+              Write structured <strong>Prompts</strong> to instruct AI to generate an interactive prototype.
+              <span class="th-sub">เขียน Prompt เพื่อสั่งงาน AI ให้สร้างต้นแบบเว็บเพจเชิงโต้ตอบได้</span>
+            </li>
+            <li>
+              Test, analyze, and propose improvements to the AI website prototype.
+              <span class="th-sub">ทดลองใช้งาน วิเคราะห์ และเสนอแนวทางปรับปรุงต้นแบบเว็บไซต์ได้</span>
+            </li>
+            <li>
+              Apply learned concepts to develop a real webpage on <strong>Google Sites</strong>.
+              <span class="th-sub">ประยุกต์ใช้แนวคิดที่ได้เรียนรู้ในการพัฒนาเว็บเพจด้วย Google Sites ได้</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Attitude (ด้านคุณลักษณะ - A)</h3>
+          <ul>
+            <li>
+              Demonstrate creativity and appreciate the value of technology in developing work.
+              <span class="th-sub">มีความคิดสร้างสรรค์และเห็นคุณค่าของการใช้เทคโนโลยีในการพัฒนาผลงาน</span>
+            </li>
+            <li>
+              Use AI critically, verify accuracy, and take responsibility for your own work.
+              <span class="th-sub">ใช้ AI อย่างมีวิจารณญาณ ตรวจสอบความถูกต้อง และรับผิดชอบต่อผลงานของตนเอง</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Concept 1: How an Interactive Website Works (3 Core Parts) -->
+      <div class="card">
+        <h3 class="card-title">
+          <span>Interactive Simulator: How an Interactive Website Works (3 Core Components)</span>
+          <span class="badge">Part 3.1: Interactive Loop</span>
+        </h3>
+        <p>
+          An <strong>Interactive Website</strong> allows users to perform actions with elements on the page (click buttons, select menus, slide images, fill forms, or take quizzes) and responds dynamically. Click the buttons below to simulate the 3-step interaction cycle from the lesson plan:
+          <span class="th-sub">เว็บไซต์เชิงโต้ตอบประกอบด้วยการทำงานสำคัญ 3 ส่วน ได้แก่ 1.1 User Action → 1.2 System Response → 1.3 Feedback ลองกดปุ่มตัวอย่างด้านล่างเพื่อดูการทำงาน</span>
+        </p>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
+          <button type="button" class="btn btn-primary loop-trigger-btn" data-scenario="artist">
+            🎵 Scenario A: Click Artist Photo (คลิกภาพศิลปิน)
+          </button>
+          <button type="button" class="btn btn-secondary loop-trigger-btn" data-scenario="quiz">
+            📝 Scenario B: Answer a Quiz Question (เลือกคำตอบแบบทดสอบ)
+          </button>
+          <button type="button" class="btn btn-secondary loop-trigger-btn" data-scenario="slider">
+            🖼️ Scenario C: Click Next Image Button (คลิกปุ่มเลื่อนภาพ)
+          </button>
+        </div>
+
+        <div class="loop-diagram" id="loopDiagram">
+          <div class="loop-step active-step" id="stepAction">
+            <span class="loop-step-num">1.1 User Action</span>
+            <h4 style="margin:4px 0;">User Performs an Action (การกระทำของผู้ใช้)</h4>
+            <p id="loopActionText" style="margin:0; font-size:15px;">
+              User clicks on the Artist's profile photo. (ผู้ใช้คลิกภาพศิลปิน)
+            </p>
+          </div>
+          <div class="loop-step active-step" id="stepResponse">
+            <span class="loop-step-num">1.2 System Response</span>
+            <h4 style="margin:4px 0;">System Processes & Responds (การตอบสนองของระบบ)</h4>
+            <p id="loopResponseText" style="margin:0; font-size:15px;">
+              Website processes the command and opens the artist biography panel. (เว็บไซต์แสดงรายละเอียดประวัติศิลปิน)
+            </p>
+          </div>
+          <div class="loop-step active-step" id="stepFeedback">
+            <span class="loop-step-num">1.3 Feedback</span>
+            <h4 style="margin:4px 0;">User Receives Clear Result (ผลตอบกลับ)</h4>
+            <p id="loopFeedbackText" style="margin:0; font-size:15px;">
+              User sees the expanded biography and understands their click revealed more info. (ผู้ใช้สามารถอ่านข้อมูลเพิ่มเติมได้และเข้าใจผลของการคลิก)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Static vs Interactive Comparison Table -->
+      <div class="card">
+        <h3 class="card-title">
+          <span>Static Website vs. Interactive Website Comparison</span>
+          <span class="badge">Part 3.2</span>
+        </h3>
+        <p>
+          <strong>Important Note:</strong> A single website can combine both static information sections and interactive elements—you do not have to choose only one type for the entire site.
+          <span class="th-sub">ข้อควรทำความเข้าใจ: เว็บไซต์หนึ่งเว็บไซต์สามารถมีทั้งส่วนที่เป็นการนำเสนอข้อมูลทั่วไปและส่วนที่มีปฏิสัมพันธ์ได้ ไม่จำเป็นต้องเลือกเป็นประเภทใดประเภทหนึ่งทั้งหมด</span>
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Aspect (ประเด็น)</th>
+                <th>Static Website (เว็บไซต์ทั่วไป)</th>
+                <th>Interactive Website (เว็บไซต์เชิงโต้ตอบ)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Characteristics (ลักษณะ)</strong></td>
+                <td>Focuses on presenting information <span class="th-sub">เน้นนำเสนอข้อมูล</span></td>
+                <td>Focuses on user interaction & participation <span class="th-sub">เน้นการมีปฏิสัมพันธ์และการมีส่วนร่วมของผู้ใช้งาน</span></td>
+              </tr>
+              <tr>
+                <td><strong>User Role (ผู้ใช้)</strong></td>
+                <td>Reads and views content only <span class="th-sub">อ่านและรับชมเนื้อหา</span></td>
+                <td>Clicks, selects, slides, or completes activities <span class="th-sub">คลิก เลือก โต้ตอบ หรือทำกิจกรรมได้</span></td>
+              </tr>
+              <tr>
+                <td><strong>System Response (การตอบสนอง)</strong></td>
+                <td>Fixed content; may only change pages <span class="th-sub">เนื้อหาแสดงผลตามที่กำหนด อาจมีเพียงการเปลี่ยนหน้า</span></td>
+                <td>Responds dynamically to user actions <span class="th-sub">มีการตอบสนองตามการกระทำของผู้ใช้</span></td>
+              </tr>
+              <tr>
+                <td><strong>Example (ตัวอย่าง)</strong></td>
+                <td>Artist biography page <span class="th-sub">หน้าแนะนำประวัติศิลปิน</span></td>
+                <td>Interactive artist portfolio / self-scoring artist quiz <span class="th-sub">หน้าเลือกดูผลงานศิลปิน / แบบทดสอบเกี่ยวกับศิลปินที่ตรวจคำตอบได้</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2: 5 INTERACTIVE ELEMENTS LAB ==================== -->
+    <section id="mod-elements" class="module-panel">
+      <div class="section-banner">
+        <h2>Part 3.3 & 3.4: Explore & Practice the 5 Interactive Elements (องค์ประกอบเชิงโต้ตอบ 5 รูปแบบ)</h2>
+        <p>
+          Test each of the 5 Interactive Elements below to understand its definition, working principles, and real-world personal website examples (Music, Sports, Series, Movies), then complete the Matching Practice!
+          <span class="th-sub">ทดลองใช้งานองค์ประกอบเชิงโต้ตอบทั้ง 5 รูปแบบเพื่อเรียนรู้หลักการทำงานและตัวอย่างการประยุกต์ใช้ จากนั้นทำกิจกรรมจับคู่ความเหมาะสมด้านล่าง</span>
+        </p>
+      </div>
+
+      <!-- Sub-navigation for the 5 Interactive Elements -->
+      <div class="sub-tabs" role="tablist">
+        <button type="button" class="sub-tab-btn active" data-pane="el-carousel">3.1 Image Slider / Carousel</button>
+        <button type="button" class="sub-tab-btn" data-pane="el-accordion">3.2 Accordion / Expandable</button>
+        <button type="button" class="sub-tab-btn" data-pane="el-cards">3.3 Interactive Cards</button>
+        <button type="button" class="sub-tab-btn" data-pane="el-quiz">3.4 Interactive Quiz</button>
+        <button type="button" class="sub-tab-btn" data-pane="el-tabs">3.5 Tabs / Navigation</button>
+      </div>
+
+      <!-- 3.1 Image Slider / Carousel -->
+      <div id="el-carousel" class="sandbox-pane active card">
+        <div class="grid-2">
+          <div>
+            <span class="badge badge-accent">Element 1 of 5</span>
+            <h3 style="margin:8px 0;">3.1 Image Slider / Image Carousel (แถบเลื่อนภาพ)</h3>
+            <p>
+              <strong>Meaning:</strong> Allows users to browse multiple images within the same display area using arrow buttons, position dots, or swiping without taking up excessive page space.
+              <span class="th-sub">องค์ประกอบที่ช่วยให้ผู้ใช้งานสามารถเลื่อนดูภาพหลายภาพในพื้นที่แสดงผลเดียวกัน โดยใช้ปุ่มลูกศร จุดบอกตำแหน่ง หรือการปัดหน้าจอ</span>
+            </p>
+            <h4>How It Works (หลักการทำงาน):</h4>
+            <ol>
+              <li>Displays the initial image (แสดงภาพเริ่มต้น)</li>
+              <li>User clicks Next/Prev arrow or indicator dot (ผู้ใช้คลิกปุ่มเลื่อนภาพหรือจุดลำดับ)</li>
+              <li>System switches to the next or selected image (ระบบเปลี่ยนไปแสดงภาพถัดไปหรือภาพที่เลือก)</li>
+            </ol>
+            <h4>Application Examples (ตัวอย่างการประยุกต์ใช้):</h4>
+            <ul>
+              <li><strong>Artist Website:</strong> Show multiple artist concert photos (แสดงภาพศิลปินหลายภาพ)</li>
+              <li><strong>Sports Website:</strong> Show tournament action photos (แสดงภาพการแข่งขัน)</li>
+              <li><strong>Series Website:</strong> Show character posters (แสดงภาพตัวละครหรือโปสเตอร์)</li>
+            </ul>
+          </div>
+
+          <!-- Working Sandbox Demo -->
+          <div>
+            <div class="carousel-box" id="labCarouselBox">
+              <div style="font-size:42px; margin-bottom:8px;" id="labSlideIcon">🎸</div>
+              <span class="badge" id="labSlideCategory">Artist Website Example</span>
+              <h4 style="margin:10px 0 4px 0; font-size:22px;" id="labSlideTitle">Slide 1: Live Acoustic Session</h4>
+              <p style="margin:0; max-width:420px; color:#DAE9F7;" id="labSlideDesc">
+                Showcasing multiple concert highlights in a single compact frame.
+              </p>
+              <div class="carousel-controls">
+                <button type="button" class="btn btn-secondary" id="labPrevSlide">◀ Prev</button>
+                <div class="dot-row" id="labSlideDots">
+                  <button type="button" class="carousel-dot active" data-idx="0" aria-label="Slide 1"></button>
+                  <button type="button" class="carousel-dot" data-idx="1" aria-label="Slide 2"></button>
+                  <button type="button" class="carousel-dot" data-idx="2" aria-label="Slide 3"></button>
+                </div>
+                <button type="button" class="btn btn-secondary" id="labNextSlide">Next ▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 Accordion -->
+      <div id="el-accordion" class="sandbox-pane card">
+        <div class="grid-2">
+          <div>
+            <span class="badge badge-accent">Element 2 of 5</span>
+            <h3 style="margin:8px 0;">3.2 Accordion / Expandable Content (เนื้อหาเปิด–ปิด)</h3>
+            <p>
+              <strong>Meaning:</strong> Allows users to click a heading to expand or collapse detailed information, keeping large amounts of content organized and easy to scan.
+              <span class="th-sub">องค์ประกอบที่ให้ผู้ใช้งานคลิกเพื่อเปิดหรือซ่อนรายละเอียดของเนื้อหา ช่วยจัดการข้อมูลจำนวนมากให้เป็นระเบียบ</span>
+            </p>
+            <h4>How It Works (หลักการทำงาน):</h4>
+            <ol>
+              <li>Displays topic titles or item headings (แสดงหัวข้อหรือชื่อรายการ)</li>
+              <li>User clicks a topic of interest (ผู้ใช้คลิกหัวข้อที่สนใจ)</li>
+              <li>System expands the detailed content (ระบบเปิดแสดงรายละเอียด)</li>
+              <li>User clicks again to collapse/hide the details (ผู้ใช้คลิกอีกครั้งเพื่อซ่อนข้อมูลได้)</li>
+            </ol>
+            <h4>Application Examples (ตัวอย่างการประยุกต์ใช้):</h4>
+            <ul>
+              <li><strong>Artist Website:</strong> Biography & awards history (แสดงประวัติและผลงาน)</li>
+              <li><strong>Series Website:</strong> Character profiles & lore (แสดงข้อมูลตัวละคร)</li>
+              <li><strong>Sports Website:</strong> Athlete biography & career stats (แสดงประวัตินักกีฬาและสถิติ)</li>
+            </ul>
+          </div>
+
+          <!-- Working Sandbox Demo -->
+          <div>
+            <p style="margin-top:0; font-weight:600;">Try clicking the headings below (คลิกหัวข้อเพื่อเปิด-ปิดเนื้อหา):</p>
+            <div class="accordion-item open">
+              <button type="button" class="accordion-header">
+                <span>🏆 Athlete Biography & Early Career (ประวัตินักกีฬา)</span>
+                <span class="acc-icon">−</span>
+              </button>
+              <div class="accordion-body">
+                Started training in youth leagues at age 10, winning the National Junior Championship before joining the national team in 2023.
+                <span class="th-sub">เหมาะสำหรับแบ่งข้อมูลประวัตินักกีฬาและสถิติออกเป็นหัวข้อย่อย ไม่ให้หน้าเว็บยาวเกินไป</span>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header">
+                <span>🎬 Series Character Guide (ข้อมูลตัวละครซีรีส์)</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                Main Protagonist: An aspiring AI web designer who builds interactive digital worlds to connect musicians across the globe.
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-header">
+                <span>🎤 Artist Discography Milestones (ประวัติและผลงานศิลปิน)</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                Debut EP released in 2022, followed by the award-winning interactive album experience in 2025.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.3 Interactive Cards -->
+      <div id="el-cards" class="sandbox-pane card">
+        <div class="grid-2">
+          <div>
+            <span class="badge badge-accent">Element 3 of 5</span>
+            <h3 style="margin:8px 0;">3.3 Interactive Cards (การ์ดโต้ตอบ)</h3>
+            <p>
+              <strong>Meaning:</strong> Content cards that respond when users hover or click—revealing extra details, visual highlights, or additional data.
+              <span class="th-sub">การ์ดข้อมูลที่ผู้ใช้สามารถคลิกหรือเลื่อนเมาส์ผ่าน เพื่อให้เกิดการตอบสนอง เช่น แสดงรายละเอียด เปลี่ยนภาพ หรือเปิดข้อมูลเพิ่มเติม</span>
+            </p>
+            <h4>How It Works (หลักการทำงาน):</h4>
+            <ol>
+              <li>Presents information in structured cards (แสดงข้อมูลในรูปแบบการ์ด)</li>
+              <li>User hovers or clicks on a card (ผู้ใช้คลิกหรือเลื่อนเมาส์ผ่านการ์ด)</li>
+              <li>Card displays visual feedback & expands details (การ์ดแสดงผลตอบสนองตามที่กำหนด)</li>
+            </ol>
+            <h4>Application Examples (ตัวอย่าง):</h4>
+            <ul>
+              <li>Music album recommendation cards (การ์ดแนะนำอัลบั้มเพลง)</li>
+              <li>Movie recommendation cards (การ์ดแนะนำภาพยนตร์)</li>
+              <li>Athlete profile cards (การ์ดแนะนำนักกีฬา)</li>
+            </ul>
+          </div>
+
+          <div>
+            <p style="margin-top:0; font-weight:600;">Hover and click any card below to toggle extra details (วางเมาส์และคลิกที่การ์ด):</p>
+            <div class="grid-2" style="gap:12px;">
+              <div class="interactive-card" tabindex="0">
+                <span class="badge">💿 Music Album Card</span>
+                <h4 style="margin:8px 0 4px 0;">Echoes of Future</h4>
+                <p style="margin:0; font-size:14px; color:var(--muted);">Click card to view release year & genre</p>
+                <div class="interactive-card-details">
+                  <strong>Released:</strong> 2025<br>
+                  <strong>Genre:</strong> Synth-Pop / Electronic<br>
+                  <strong>Tracks:</strong> 10 Original Songs
+                </div>
+              </div>
+              <div class="interactive-card" tabindex="0">
+                <span class="badge">🎬 Movie Card</span>
+                <h4 style="margin:8px 0 4px 0;">The AI Architect</h4>
+                <p style="margin:0; font-size:14px; color:var(--muted);">Click card to view director & synopsis</p>
+                <div class="interactive-card-details">
+                  <strong>Genre:</strong> Sci-Fi Drama<br>
+                  <strong>Runtime:</strong> 118 Mins<br>
+                  <strong>Highlight:</strong> Interactive storytelling
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.4 Interactive Quiz -->
+      <div id="el-quiz" class="sandbox-pane card">
+        <div class="grid-2">
+          <div>
+            <span class="badge badge-accent">Element 4 of 5</span>
+            <h3 style="margin:8px 0;">3.4 Interactive Quiz (แบบทดสอบโต้ตอบ)</h3>
+            <p>
+              <strong>Meaning:</strong> Allows users to select or enter answers, after which the system checks correctness and displays immediate feedback, explanations, or scores.
+              <span class="th-sub">องค์ประกอบที่ให้ผู้ใช้งานตอบคำถามหรือเลือกคำตอบ แล้วระบบประมวลผลและแสดงผลตอบกลับ พร้อมคะแนนหรือคำอธิบาย</span>
+            </p>
+            <h4>How It Works (หลักการทำงาน):</h4>
+            <ol>
+              <li>Displays question and answer choices (แสดงคำถามและตัวเลือก)</li>
+              <li>User selects an answer (ผู้ใช้เลือกคำตอบ)</li>
+              <li>System checks the answer and shows score/explanation (ระบบตรวจสอบคำตอบและแสดงผลว่าถูกหรือผิด)</li>
+            </ol>
+          </div>
+
+          <div>
+            <div style="background:var(--brand-fill-soft); padding:18px; border-radius:var(--radius-sm); border:1px solid var(--border);">
+              <span class="badge">Quick Sandbox Quiz</span>
+              <h4 style="margin:8px 0;">Which element is best for showing many photos in the same space?</h4>
+              <p class="th-sub" style="margin-bottom:12px;">องค์ประกอบใดเหมาะสำหรับการนำเสนอภาพหลายภาพในพื้นที่แสดงผลเดียวกัน?</p>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <button type="button" class="btn btn-secondary sandbox-quiz-opt" data-correct="true">A. Image Slider / Carousel (แถบเลื่อนภาพ)</button>
+                <button type="button" class="btn btn-secondary sandbox-quiz-opt" data-correct="false">B. Static Text Paragraph (ข้อความทั่วไป)</button>
+              </div>
+              <div id="sandboxQuizFeedback" style="margin-top:12px; display:none;" class="status-banner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.5 Tabs / Interactive Navigation -->
+      <div id="el-tabs" class="sandbox-pane card">
+        <div class="grid-2">
+          <div>
+            <span class="badge badge-accent">Element 5 of 5</span>
+            <h3 style="margin:8px 0;">3.5 Tabs / Interactive Navigation (แท็บเปลี่ยนเนื้อหา)</h3>
+            <p>
+              <strong>Meaning:</strong> Organizes content into categories so users can click tabs to switch the displayed content in the same space without reloading a new page.
+              <span class="th-sub">องค์ประกอบที่แบ่งเนื้อหาออกเป็นหมวดหมู่ ผู้ใช้สามารถคลิกแท็บเพื่อเลือกดูเนื้อหาแต่ละส่วนได้โดยไม่จำเป็นต้องเปิดหน้าเว็บใหม่</span>
+            </p>
+            <h4>Application Examples (ตัวอย่าง):</h4>
+            <ul>
+              <li><strong>Artist Website:</strong> Biography | Songs | Awards (แบ่งเป็นประวัติ เพลง และผลงาน)</li>
+              <li><strong>Series Website:</strong> Synopsis | Characters | Cast (แบ่งเป็นเรื่องย่อ ตัวละคร และนักแสดง)</li>
+              <li><strong>Sports Website:</strong> Profile | Match Results | Statistics (แบ่งเป็นประวัติ ผลการแข่งขัน และสถิติ)</li>
+            </ul>
+          </div>
+
+          <div>
+            <div style="border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden;">
+              <div style="display:flex; background:var(--brand-fill); border-bottom:1px solid var(--border);">
+                <button type="button" class="sub-tab-btn active demo-mini-tab" data-target="mini-bio">Biography (ประวัติ)</button>
+                <button type="button" class="sub-tab-btn demo-mini-tab" data-target="mini-songs">Songs (เพลง)</button>
+                <button type="button" class="sub-tab-btn demo-mini-tab" data-target="mini-awards">Works & Awards (ผลงาน)</button>
+              </div>
+              <div style="padding:16px; background:var(--surface);">
+                <div id="mini-bio" class="mini-tab-content">
+                  <strong>Artist Biography:</strong> Formed in Bangkok in 2021, blending modern pop melodies with interactive digital art.
+                </div>
+                <div id="mini-songs" class="mini-tab-content" style="display:none;">
+                  <strong>Popular Tracks:</strong> 1. Starlight Code (2024) • 2. Digital Horizon (2025) • 3. Open Class Anthem (2026)
+                </div>
+                <div id="mini-awards" class="mini-tab-content" style="display:none;">
+                  <strong>Featured Works:</strong> Best New Interactive Music Experience & Youth Choice Award.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 3.4: Interactive Matching Exercise (Choosing Suitable Interactive Elements) -->
+      <div class="card">
+        <h3 class="card-title">
+          <span>Self-Check Practice: Match Website Content with the Right Interactive Element</span>
+          <span class="badge">Part 3.4: 3 Selection Principles</span>
+        </h3>
+        <p>
+          <strong>3 Selection Principles (หลักการเลือกใช้ 3 ข้อ):</strong>
+          (1) Suitable for the content and data type, (2) Helps users access information more easily, and (3) Enhances user experience and engagement without making the website overly complicated.
+          <span class="th-sub">เลือกจับคู่เนื้อหาเว็บไซต์กับรูปแบบองค์ประกอบเชิงโต้ตอบให้ถูกต้องตามตารางในแผนการจัดการเรียนรู้</span>
+        </p>
+
+        <div id="matchingExercise">
+          <div class="match-row">
+            <div>
+              <strong>1. Artist Photo Showcase (แนะนำศิลปิน - นำเสนอภาพหลายภาพ)</strong>
+            </div>
+            <div>
+              <select class="match-select" data-answer="Carousel">
+                <option value="">-- Select Interactive Element --</option>
+                <option value="Carousel">Carousel (Image Slider)</option>
+                <option value="Accordion">Accordion (Expandable Content)</option>
+                <option value="Interactive Cards">Interactive Cards</option>
+                <option value="Quiz">Quiz (Interactive Quiz)</option>
+                <option value="Tabs">Tabs (Interactive Navigation)</option>
+              </select>
+            </div>
+            <div class="match-feedback" style="font-size:14px; color:var(--muted);">Reason: Suitable for presenting multiple photos in one area.</div>
+          </div>
+
+          <div class="match-row">
+            <div>
+              <strong>2. Athlete Biography (ประวัตินักกีฬา - แบ่งข้อมูลเป็นหัวข้อ)</strong>
+            </div>
+            <div>
+              <select class="match-select" data-answer="Accordion">
+                <option value="">-- Select Interactive Element --</option>
+                <option value="Carousel">Carousel (Image Slider)</option>
+                <option value="Accordion">Accordion (Expandable Content)</option>
+                <option value="Interactive Cards">Interactive Cards</option>
+                <option value="Quiz">Quiz (Interactive Quiz)</option>
+                <option value="Tabs">Tabs (Interactive Navigation)</option>
+              </select>
+            </div>
+            <div class="match-feedback" style="font-size:14px; color:var(--muted);">Reason: Organizes detailed topics into expandable sections.</div>
+          </div>
+
+          <div class="match-row">
+            <div>
+              <strong>3. Music Album Recommendations (แนะนำอัลบั้มเพลง - ช่วยให้เลือกชมอัลบั้ม)</strong>
+            </div>
+            <div>
+              <select class="match-select" data-answer="Interactive Cards">
+                <option value="">-- Select Interactive Element --</option>
+                <option value="Carousel">Carousel (Image Slider)</option>
+                <option value="Accordion">Accordion (Expandable Content)</option>
+                <option value="Interactive Cards">Interactive Cards</option>
+                <option value="Quiz">Quiz (Interactive Quiz)</option>
+                <option value="Tabs">Tabs (Interactive Navigation)</option>
+              </select>
+            </div>
+            <div class="match-feedback" style="font-size:14px; color:var(--muted);">Reason: Helps visitors browse and inspect individual albums.</div>
+          </div>
+
+          <div class="match-row">
+            <div>
+              <strong>4. Trivia About a Series (ความรู้เกี่ยวกับซีรีส์ - เพิ่มการมีส่วนร่วม)</strong>
+            </div>
+            <div>
+              <select class="match-select" data-answer="Quiz">
+                <option value="">-- Select Interactive Element --</option>
+                <option value="Carousel">Carousel (Image Slider)</option>
+                <option value="Accordion">Accordion (Expandable Content)</option>
+                <option value="Interactive Cards">Interactive Cards</option>
+                <option value="Quiz">Quiz (Interactive Quiz)</option>
+                <option value="Tabs">Tabs (Interactive Navigation)</option>
+              </select>
+            </div>
+            <div class="match-feedback" style="font-size:14px; color:var(--muted);">Reason: Boosts active audience participation and fun.</div>
+          </div>
+
+          <div class="match-row">
+            <div>
+              <strong>5. Artist Portfolio Categories (ผลงานของศิลปิน - แบ่งประเภทผลงาน)</strong>
+            </div>
+            <div>
+              <select class="match-select" data-answer="Tabs">
+                <option value="">-- Select Interactive Element --</option>
+                <option value="Carousel">Carousel (Image Slider)</option>
+                <option value="Accordion">Accordion (Expandable Content)</option>
+                <option value="Interactive Cards">Interactive Cards</option>
+                <option value="Quiz">Quiz (Interactive Quiz)</option>
+                <option value="Tabs">Tabs (Interactive Navigation)</option>
+              </select>
+            </div>
+            <div class="match-feedback" style="font-size:14px; color:var(--muted);">Reason: Categorizes works cleanly without switching pages.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="checkMatchBtn">Check My Matches (ตรวจคำตอบการจับคู่)</button>
+          <button type="button" class="btn btn-secondary" id="resetMatchBtn">Reset</button>
+          <span id="matchScoreResult" style="font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3: AI PROMPT BUILDER & DESIGN PLANNER ==================== -->
+    <section id="mod-prompt" class="module-panel">
+      <div class="section-banner">
+        <h2>Part 3.5 & Period 1 Step 3–4: Generative AI Prompt Builder & Design Planner</h2>
+        <p>
+          In this lesson, students use <strong>Generative AI (Canva AI / Canva Code)</strong> to quickly prototype a 1-page interactive website from a text <strong>Prompt</strong> before developing their real site on Google Sites.
+          <span class="th-sub">ฝึกวิเคราะห์เว็บไซต์ส่วนตัวและเขียนคำสั่ง Prompt ที่มีคุณภาพครบ 6 องค์ประกอบ (Role, Objective, Content, Interaction, Design, Requirement)</span>
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- 7-Step Workflow & 6 Prompt Components Reference -->
+        <div class="card">
+          <h3 class="card-title">The 6 Components of a Quality Prompt (องค์ประกอบของ Prompt ที่มีคุณภาพ)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component (องค์ประกอบ)</th>
+                  <th>Key Question to Answer (คำถามที่ต้องตอบ)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Role</strong></td>
+                  <td>What role should AI take? (ต้องการให้ AI รับบทบาทอะไร เช่น นักออกแบบเว็บไซต์)</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Objective</strong></td>
+                  <td>What do you want to build and why? (ต้องการสร้างอะไร ระบุวัตถุประสงค์ของเว็บไซต์)</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Content</strong></td>
+                  <td>What content and topics will be presented? (ต้องการนำเสนอเนื้อหาอะไร)</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Interaction</strong></td>
+                  <td>What can users do on the webpage? (ผู้ใช้สามารถทำอะไรได้ เลือก Interactive ใด)</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Design</strong></td>
+                  <td>What visual style, colors, and layout are needed? (ต้องการรูปแบบหน้าตาและสีอย่างไร)</td>
+                </tr>
+                <tr>
+                  <td><strong>6. Requirement</strong></td>
+                  <td>What functional rules must work? (มีเงื่อนไขการทำงานอะไรบ้าง เช่น ปุ่มต้องกดได้จริง)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="status-banner status-warn" style="margin-top:16px;">
+            ⚠️ <strong>Critical AI Caution (ข้อควรระวัง):</strong> AI outputs may not always be 100% accurate or match every instruction. You must test, verify accuracy, and refine the prompt yourself.
+            <span class="th-sub">ผลลัพธ์จาก AI อาจไม่ถูกต้องหรือทำงานไม่ตรงกับคำสั่งทั้งหมด ผู้ใช้จึงต้องทดลอง ตรวจสอบ และปรับปรุงด้วยตนเอง</span>
+          </div>
+        </div>
+
+        <!-- Interactive Design Planner & Prompt Generator -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <h3 class="card-title" style="margin:0;">Interactive Prompt & Design Planner</h3>
+            <button type="button" class="btn btn-secondary" id="loadMasterPromptBtn" style="font-size:13px; padding:6px 12px;">
+              Load "MUSIC WORLD" Master Example (โหลดตัวอย่างครู)
+            </button>
+          </div>
+          <p style="margin-top:0; font-size:15px; color:var(--muted);">
+            Fill in your Personal Website plan below to compose your complete Canva AI / Canva Code Prompt:
+            <span class="th-sub">กรอกแผนการออกแบบเว็บไซต์ส่วนบุคคลของคุณ (เช่น ดนตรี กีฬา ภาพยนตร์ ซีรีส์ เพลง) หรือกดปุ่มโหลดตัวอย่าง</span>
+          </p>
+
+          <div class="form-group">
+            <label for="pRole">1. Role (บทบาทของ AI)</label>
+            <input type="text" id="pRole" placeholder="e.g., Expert Web Designer & UX/UI Developer specializing in Interactive Websites">
+          </div>
+
+          <div class="form-group">
+            <label for="pObjective">2. Objective & Personal Website Topic (วัตถุประสงค์และหัวข้อเว็บไซต์ส่วนตัว)</label>
+            <input type="text" id="pObjective" placeholder="e.g., Build a single-page interactive website about my favorite sport / music / series">
+          </div>
+
+          <div class="form-group">
+            <label for="pContent">3. Content & Target Audience (เนื้อหาและกลุ่มเป้าหมาย)</label>
+            <input type="text" id="pContent" placeholder="e.g., Featured profiles, photo gallery, top highlights, and trivia for teenagers">
+          </div>
+
+          <div class="form-group">
+            <label for="pInteraction">4. Chosen Interactive Elements (รูปแบบองค์ประกอบเชิงโต้ตอบที่เลือกใช้)</label>
+            <select id="pInteraction">
+              <option value="">-- Choose Primary Interactive Element(s) --</option>
+              <option value="Image Slider / Carousel for photo gallery with Prev/Next buttons and indicator dots">Image Slider / Carousel (แถบเลื่อนภาพ)</option>
+              <option value="Accordion / Expandable Content for organized topic biographies and FAQs">Accordion / Expandable Content (เนื้อหาเปิด-ปิด)</option>
+              <option value="Interactive Cards with hover effects and click-to-expand details">Interactive Cards (การ์ดโต้ตอบ)</option>
+              <option value="Interactive Quiz with multiple-choice questions, answer checking, and total score feedback">Interactive Quiz (แบบทดสอบโต้ตอบ)</option>
+              <option value="Tabs / Interactive Navigation to switch content categories without reloading">Tabs / Interactive Navigation (แท็บเปลี่ยนเนื้อหา)</option>
+              <option value="All 5 Interactive Elements: Image Slider/Carousel, Accordion, Interactive Cards, Interactive Quiz (3 questions), and Tabs/Navigation">All 5 Interactive Elements (ครบทั้ง 5 รูปแบบตามต้นแบบ MUSIC WORLD)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="pDesign">5. Visual Design & Theme (รูปแบบการออกแบบและโทนสี)</label>
+            <input type="text" id="pDesign" placeholder="e.g., Modern layout, dark gray/black with purple/pink accents, clear typography, balanced spacing">
+          </div>
+
+          <div class="form-group">
+            <label for="pRequirement">6. Functional Requirements (เงื่อนไขการทำงาน)</label>
+            <input type="text" id="pRequirement" placeholder="e.g., All navigation menus, buttons, sliders, cards, accordions, and quizzes must work for real">
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <button type="button" class="btn btn-primary" id="generatePromptBtn">Generate Structured AI Prompt</button>
+            <button type="button" class="btn btn-secondary" id="clearPromptBtn">Clear Form</button>
+          </div>
+
+          <div id="promptPreviewContainer">
+            <label>Compiled Prompt for Canva AI / Canva Code:</label>
+            <div class="prompt-output" id="compiledPromptOutput">Complete the fields above (or click "Load MUSIC WORLD Master Example") to generate your structured AI prompt.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 4: "MUSIC WORLD" LIVE PROTOTYPE ==================== -->
+    <section id="mod-musicworld" class="module-panel">
+      <div class="section-banner">
+        <h2>Master Prompt Prototype: "MUSIC WORLD – โลกแห่งเสียงเพลง" (Pages 13–16 Specification)</h2>
+        <p>
+          Below is the complete, working 7-section <strong>Single Page Interactive Website</strong> generated from the Lesson Plan's Master Prompt (Dark/ Modern Music theme with purple/pink accents). Test every section as a student visitor!
+          <span class="th-sub">เว็บไซต์ต้นแบบ MUSIC WORLD ที่สร้างตามโครงสร้างทั้ง 7 ส่วนในแผนการจัดการเรียนรู้ (หน้า 13–16) นักเรียนสามารถทดลองคลิกเมนู เลื่อนภาพ คลิกการ์ด เปิด Accordion และทำแบบทดสอบ 3 ข้อได้จริง</span>
+        </p>
+      </div>
+
+      <div class="mw-wrapper" id="mwTop">
+        <!-- Section 1: Header & Navigation Menu -->
+        <header class="mw-header">
+          <div class="mw-logo">
+            <span>🎧 MUSIC WORLD</span>
+            <span style="font-size:12px; font-weight:500; color:#D8B4FE;">โลกแห่งเสียงเพลง</span>
+          </div>
+          <nav class="mw-nav" aria-label="MUSIC WORLD Navigation">
+            <button type="button" class="mw-nav-btn active" data-mw-target="mw-sec-hero">HOME</button>
+            <button type="button" class="mw-nav-btn" data-mw-target="mw-sec-artist">ARTIST</button>
+            <button type="button" class="mw-nav-btn" data-mw-target="mw-sec-gallery">GALLERY</button>
+            <button type="button" class="mw-nav-btn" data-mw-target="mw-sec-albums">ALBUMS</button>
+            <button type="button" class="mw-nav-btn" data-mw-target="mw-sec-quiz">QUIZ</button>
+          </nav>
+        </header>
+
+        <!-- Section 2: Hero Section -->
+        <div class="mw-section mw-hero" id="mw-sec-hero">
+          <span class="mw-badge">SINGLE PAGE INTERACTIVE WEBSITE PROTOTYPE</span>
+          <h3>DISCOVER THE WORLD OF MUSIC</h3>
+          <p>
+            Explore featured artists, interactive album collections, live concert galleries, music history, and test your music knowledge in one interactive experience.
+            <span class="th-sub" style="color:#E9D5FF;">สำรวจเรื่องราวศิลปิน ผลงานอัลบั้ม แกลเลอรีภาพคอนเสิร์ต และร่วมสนุกกับแบบทดสอบความรู้ทางดนตรี</span>
+          </p>
+          <button type="button" class="mw-btn" id="mwExploreBtn">EXPLORE NOW ↓</button>
+        </div>
+
+        <!-- Section 3: Artist Introduction (3 Featured Artists + Category Tabs) -->
+        <div class="mw-section" id="mw-sec-artist">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+            <div>
+              <span class="mw-badge">Section 3 • Artist Introduction & Tabs</span>
+              <h4 style="margin:4px 0; font-size:22px; color:#FFFFFF;">Featured Artists (แนะนำศิลปินตัวอย่าง 3 คน)</h4>
+              <p style="margin:0; font-size:14px; color:#9CA3AF;">Click any artist card to reveal their full biography, hit songs, and style.</p>
+            </div>
+            <!-- Interactive Tabs Filter -->
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="mw-nav-btn active mw-artist-tab" data-genre="all">All Artists (3)</button>
+              <button type="button" class="mw-nav-btn mw-artist-tab" data-genre="pop">Synth-Pop</button>
+              <button type="button" class="mw-nav-btn mw-artist-tab" data-genre="rock">Indie Rock</button>
+              <button type="button" class="mw-nav-btn mw-artist-tab" data-genre="rnb">Modern R&B</button>
+            </div>
+          </div>
+
+          <div class="grid-3" id="mwArtistGrid">
+            <div class="mw-card mw-artist-card" data-genre="pop">
+              <div class="mw-art-thumb">🎤</div>
+              <span class="mw-badge">Synth-Pop</span>
+              <h5 style="margin:4px 0; font-size:18px; color:#FFF;">1. LUNA VIBE</h5>
+              <p style="margin:0; font-size:14px; color:#D1D5DB;">Electronic pop vocalist known for futuristic stage visuals and uplifting melodies.</p>
+              <div class="mw-artist-extra" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid #374151; font-size:14px; color:#E9D5FF;">
+                <strong>Debut Year:</strong> 2022<br>
+                <strong>Signature Song:</strong> "Neon Starlight"<br>
+                <strong>Instrument:</strong> Synthesizer & Vocals<br>
+                <em>(Click card again to hide details)</em>
+              </div>
+            </div>
+
+            <div class="mw-card mw-artist-card" data-genre="rock">
+              <div class="mw-art-thumb">🎸</div>
+              <span class="mw-badge">Indie Rock</span>
+              <h5 style="margin:4px 0; font-size:18px; color:#FFF;">2. THE HORIZON ECHO</h5>
+              <p style="margin:0; font-size:14px; color:#D1D5DB;">Four-piece modern rock band blending acoustic storytelling with energetic guitar riffs.</p>
+              <div class="mw-artist-extra" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid #374151; font-size:14px; color:#E9D5FF;">
+                <strong>Debut Year:</strong> 2021<br>
+                <strong>Signature Song:</strong> "Midnight Highway"<br>
+                <strong>Highlight:</strong> Headlined Youth Music Fest 2025<br>
+                <em>(Click card again to hide details)</em>
+              </div>
+            </div>
+
+            <div class="mw-card mw-artist-card" data-genre="rnb">
+              <div class="mw-art-thumb">🎹</div>
+              <span class="mw-badge">Modern R&B / Soul</span>
+              <h5 style="margin:4px 0; font-size:18px; color:#FFF;">3. KIRA SOUL</h5>
+              <p style="margin:0; font-size:14px; color:#D1D5DB;">Singer-songwriter crafting warm acoustic R&B grooves and soulful vocal harmonies.</p>
+              <div class="mw-artist-extra" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid #374151; font-size:14px; color:#E9D5FF;">
+                <strong>Debut Year:</strong> 2023<br>
+                <strong>Signature Song:</strong> "Golden Hour Breeze"<br>
+                <strong>Award:</strong> Best Acoustic Arrangement 2025<br>
+                <em>(Click card again to hide details)</em>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Artist Gallery – Image Slider / Carousel (4 Photos) -->
+        <div class="mw-section" id="mw-sec-gallery">
+          <span class="mw-badge">Section 4 • Artist Gallery – Image Slider / Carousel (4 Photos)</span>
+          <h4 style="margin:4px 0 12px 0; font-size:22px; color:#FFFFFF;">Artist & Performance Gallery (แถบเลื่อนภาพศิลปินและผลงาน 4 ภาพ)</h4>
+
+          <div style="background:#181924; border:1px solid #2E3244; border-radius:12px; padding:28px; text-align:center;">
+            <div id="mwGalleryVisual" style="height:160px; border-radius:10px; background:linear-gradient(135deg,#4C1D95,#BE185D); display:flex; flex-direction:column; align-items:center; justify-content:center; margin-bottom:16px;">
+              <span id="mwGalleryEmoji" style="font-size:48px;">🌟</span>
+              <span id="mwGalleryStepTag" style="font-size:13px; font-weight:700; color:#FBCFE8; margin-top:6px;">Photo 1 of 4</span>
+            </div>
+            <h5 id="mwGalleryTitle" style="margin:0 0 6px 0; font-size:20px; color:#FFFFFF;">Main Stage World Tour Opening Night</h5>
+            <p id="mwGalleryDesc" style="margin:0 auto 18px auto; max-width:560px; color:#D1D5DB; font-size:15px;">
+              Luna Vibe performing "Neon Starlight" with synchronized interactive LED wristbands for 15,000 fans.
+            </p>
+
+            <div style="display:flex; justify-content:center; align-items:center; gap:16px;">
+              <button type="button" class="mw-nav-btn" style="background:#2E3244; color:#FFF;" id="mwGalPrev">◀ Left Arrow</button>
+              <div class="dot-row" id="mwGalDots">
+                <button type="button" class="carousel-dot active" data-gidx="0" aria-label="Photo 1"></button>
+                <button type="button" class="carousel-dot" data-gidx="1" aria-label="Photo 2"></button>
+                <button type="button" class="carousel-dot" data-gidx="2" aria-label="Photo 3"></button>
+                <button type="button" class="carousel-dot" data-gidx="3" aria-label="Photo 4"></button>
+              </div>
+              <button type="button" class="mw-nav-btn" style="background:#2E3244; color:#FFF;" id="mwGalNext">Right Arrow ▶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5: Music Albums – Interactive Cards (4 Albums) -->
+        <div class="mw-section" id="mw-sec-albums">
+          <span class="mw-badge">Section 5 • Music Albums – Interactive Cards (4 Albums)</span>
+          <h4 style="margin:4px 0 6px 0; font-size:22px; color:#FFFFFF;">Featured Music Albums (การ์ดแนะนำอัลบั้มเพลง 4 อัลบั้ม)</h4>
+          <p style="margin:0 0 16px 0; font-size:14px; color:#9CA3AF;">Hover over any album card for visual response, and click to inspect release year, genre, and album notes.</p>
+
+          <div class="grid-2">
+            <div class="mw-card mw-album-card">
+              <div style="display:flex; gap:14px; align-items:center;">
+                <div style="width:64px; height:64px; border-radius:8px; background:linear-gradient(135deg,#7C3AED,#EC4899); display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0;">💿</div>
+                <div>
+                  <h5 style="margin:0; font-size:18px; color:#FFF;">1. NEON SYMPHONY</h5>
+                  <p style="margin:2px 0 0 0; font-size:14px; color:#D1D5DB;">By Luna Vibe • Click for album details</p>
+                </div>
+              </div>
+              <div class="mw-album-extra" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid #374151; font-size:14px; color:#E9D5FF;">
+                <strong>Release Year (ปีที่เผยแพร่):</strong> 2025 | <strong>Genre (แนวเพลง):</strong> Synth-Pop / Electro<br>
+                <strong>Album Info:</strong> Features 12 tracks exploring digital youth culture and futuristic soundscapes.
+              </div>
+            </div>
+
+            <div class="mw-card mw-album-card">
+              <div style="display:flex; gap:14px; align-items:center;">
+                <div style="width:64px; height:64px; border-radius:8px; background:linear-gradient(135deg,#2563EB,#06B6D4); display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0;">🌊</div>
+                <div>
+                  <h5 style="margin:0; font-size:18px; color:#FFF;">2. SOUNDWAVES & SKY</h5>
+                  <p style="margin:2px 0 0 0; font-size:14px; color:#D1D5DB;">By The Horizon Echo • Click for album details</p>
+                </div>
+              </div>
+              <div class="mw-album-extra" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid #374151; font-size:14px; color:#E9D5FF;">
+                <strong>Release Year (ปีที่เผยแพร่):</strong> 2024 | <strong>Genre (แนวเพลง):</strong> Indie Alternative Rock<br>
+                <strong>Album Info:</strong> Recorded live in an acoustic studio with full string arrangements.
+              </div>
+            </div>
+
+            <div class="mw-card mw-album-card">
+              <div style="display:flex; gap:14px; align-items:center;">
+                <div style="width:64px; height:64px; border-radius:8px; background:linear-gradient(135deg,#D97706,#EF4444); display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0;">🌅</div>
+                <div>
+                  <h5 style="margin:0; font-size:18px; color:#FFF;">3. VELVET SUNSET</h5>
+                  <p style="margin:2px 0 0 0; font-size:14px; color:#D1D5DB;">By Kira Soul • Click for album details</p>
+                </div>
+              </div>
+              <div class="mw-album-extra" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid #374151; font-size:14px; color:#E9D5FF;">
+                <strong>Release Year (ปีที่เผยแพร่):</strong> 2025 | <strong>Genre (แนวเพลง):</strong> Contemporary R&B / Neo-Soul<br>
+                <strong>Album Info:</strong> Intimate vocal performances paired with classic electric piano rhythms.
+              </div>
+            </div>
+
+            <div class="mw-card mw-album-card">
+              <div style="display:flex; gap:14px; align-items:center;">
+                <div style="width:64px; height:64px; border-radius:8px; background:linear-gradient(135deg,#10B981,#3B82F6); display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0;">⚡</div>
+                <div>
+                  <h5 style="margin:0; font-size:18px; color:#FFF;">4. FUTURE PULSE LIVE</h5>
+                  <p style="margin:2px 0 0 0; font-size:14px; color:#D1D5DB;">Collaboration Album • Click for album details</p>
+                </div>
+              </div>
+              <div class="mw-album-extra" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid #374151; font-size:14px; color:#E9D5FF;">
+                <strong>Release Year (ปีที่เผยแพร่):</strong> 2026 | <strong>Genre (แนวเพลง):</strong> Crossover Pop / Rock / R&B<br>
+                <strong>Album Info:</strong> Special festival anthology uniting all three featured MUSIC WORLD artists.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 6: Music Information – Accordion / Expandable Content (4 Topics) -->
+        <div class="mw-section" id="mw-sec-info">
+          <span class="mw-badge">Section 6 • Music Information – Accordion / Expandable Content</span>
+          <h4 style="margin:4px 0 12px 0; font-size:22px; color:#FFFFFF;">Music Knowledge & Insights (ข้อมูลเกี่ยวกับดนตรีแบบขยายและย่อได้)</h4>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="mw-acc-item" style="border:1px solid #2E3244; border-radius:8px; overflow:hidden;">
+              <button type="button" class="mw-acc-btn" style="width:100%; text-align:left; font:inherit; font-weight:700; padding:14px 18px; background:#1A1C26; color:#FFF; border:none; cursor:pointer; display:flex; justify-content:space-between;">
+                <span>1. Artist Origins & Background (ประวัติความเป็นมาของศิลปิน)</span>
+                <span class="mw-acc-symbol">+</span>
+              </button>
+              <div class="mw-acc-panel" style="display:none; padding:14px 18px; background:#13151E; color:#D1D5DB; font-size:15px;">
+                MUSIC WORLD artists began as independent creators sharing demos online before collaborating on interactive live shows for youth audiences.
+              </div>
+            </div>
+
+            <div class="mw-acc-item" style="border:1px solid #2E3244; border-radius:8px; overflow:hidden;">
+              <button type="button" class="mw-acc-btn" style="width:100%; text-align:left; font:inherit; font-weight:700; padding:14px 18px; background:#1A1C26; color:#FFF; border:none; cursor:pointer; display:flex; justify-content:space-between;">
+                <span>2. Popular Music Genres Today (แนวเพลงที่ได้รับความนิยม)</span>
+                <span class="mw-acc-symbol">+</span>
+              </button>
+              <div class="mw-acc-panel" style="display:none; padding:14px 18px; background:#13151E; color:#D1D5DB; font-size:15px;">
+                Synth-Pop, Indie Rock, and Modern R&B remain top favorites among students because they combine emotional storytelling with catchy production.
+              </div>
+            </div>
+
+            <div class="mw-acc-item" style="border:1px solid #2E3244; border-radius:8px; overflow:hidden;">
+              <button type="button" class="mw-acc-btn" style="width:100%; text-align:left; font:inherit; font-weight:700; padding:14px 18px; background:#1A1C26; color:#FFF; border:none; cursor:pointer; display:flex; justify-content:space-between;">
+                <span>3. Featured Hit Songs & Productions (ผลงานเพลงที่น่าสนใจ)</span>
+                <span class="mw-acc-symbol">+</span>
+              </button>
+              <div class="mw-acc-panel" style="display:none; padding:14px 18px; background:#13151E; color:#D1D5DB; font-size:15px;">
+                "Neon Starlight", "Midnight Highway", and "Golden Hour Breeze" were co-produced using spatial audio for immersive headphone listening.
+              </div>
+            </div>
+
+            <div class="mw-acc-item" style="border:1px solid #2E3244; border-radius:8px; overflow:hidden;">
+              <button type="button" class="mw-acc-btn" style="width:100%; text-align:left; font:inherit; font-weight:700; padding:14px 18px; background:#1A1C26; color:#FFF; border:none; cursor:pointer; display:flex; justify-content:space-between;">
+                <span>4. Fun Facts About the Music Industry (เกร็ดความรู้เกี่ยวกับวงการดนตรี)</span>
+                <span class="mw-acc-symbol">+</span>
+              </button>
+              <div class="mw-acc-panel" style="display:none; padding:14px 18px; background:#13151E; color:#D1D5DB; font-size:15px;">
+                Interactive artist websites increase fan engagement by allowing listeners to explore lyrics, behind-the-scenes stories, and music quizzes in one place.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7: Music Quiz – Interactive Quiz (3 Questions) -->
+        <div class="mw-section" id="mw-sec-quiz" style="border-bottom:none;">
+          <span class="mw-badge">Section 7 • Music Quiz – Interactive Quiz (3 Questions)</span>
+          <h4 style="margin:4px 0 12px 0; font-size:22px; color:#FFFFFF;">Test Your Music & Interactive Website Knowledge (แบบทดสอบ 3 ข้อ)</h4>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="background:#1A1C26; padding:16px; border-radius:8px; border:1px solid #2E3244;">
+              <p style="margin:0 0 10px 0; font-weight:700; color:#FFF;">Question 1: Which featured MUSIC WORLD artist performs Synth-Pop and released the album "NEON SYMPHONY"?</p>
+              <label style="color:#D1D5DB; font-weight:400;"><input type="radio" name="mwq1" value="a"> A. Luna Vibe</label>
+              <label style="color:#D1D5DB; font-weight:400;"><input type="radio" name="mwq1" value="b"> B. The Horizon Echo</label>
+              <label style="color:#D1D5DB; font-weight:400;"><input type="radio" name="mwq1" value="c"> C. Kira Soul</label>
+              <div id="mwq1Feedback" style="margin-top:8px; font-size:14px; display:none;"></div>
+            </div>
+
+            <div style="background:#1A1C26; padding:16px; border-radius:8px; border:1px solid #2E3244;">
+              <p style="margin:0 0 10px 0; font-weight:700; color:#FFF;">Question 2: In the Artist Gallery (Section 4), which Interactive Element lets you browse 4 concert photos using arrows and dots?</p>
+              <label style="color:#D1D5DB; font-weight:400;"><input type="radio" name="mwq2" value="a"> A. Accordion / Expandable Content</label>
+              <label style="color:#D1D5DB; font-weight:400;"><input type="radio" name="mwq2" value="b"> B. Image Slider / Carousel</label>
+              <label style="color:#D1D5DB; font-weight:400;"><input type="radio" name="mwq2" value="c"> C. Static Text Header</label>
+              <div id="mwq2Feedback" style="margin-top:8px; font-size:14px; display:none;"></div>
+            </div>
+
+            <div style="background:#1A1C26; padding:16px; border-radius:8px; border:1px solid #2E3244;">
+              <p style="margin:0 0 10px 0; font-weight:700; color:#FFF;">Question 3: What happens when you click a topic heading in the Music Information Accordion (Section 6)?</p>
+              <label style="color:#D1D5DB; font-weight:400;"><input type="radio" name="mwq3" value="a"> A. It deletes the website</label>
+              <label style="color:#D1D5DB; font-weight:400;"><input type="radio" name="mwq3" value="b"> B. It expands to show details and collapses when clicked again</label>
+              <label style="color:#D1D5DB; font-weight:400;"><input type="radio" name="mwq3" value="c"> C. Nothing happens (Static only)</label>
+              <div id="mwq3Feedback" style="margin-top:8px; font-size:14px; display:none;"></div>
+            </div>
+
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <button type="button" class="mw-btn" id="mwSubmitQuizBtn">Submit Answers (ส่งคำตอบ)</button>
+              <button type="button" class="mw-nav-btn" style="border:1px solid #4B5563;" id="mwResetQuizBtn">Reset Quiz</button>
+            </div>
+
+            <div id="mwQuizTotalBox" style="display:none; padding:16px; border-radius:8px; background:#2E1065; border:1px solid #A855F7; color:#FFFFFF;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 5: GOOGLE SITES & SELF-EVALUATION ==================== -->
+    <section id="mod-googlesites" class="module-panel">
+      <div class="section-banner">
+        <h2>Period 2 & Part 6–7: Developing on Google Sites, Testing & Evaluation Rubric (100 Points)</h2>
+        <p>
+          After prototyping with Canva AI / Canva Code in Period 1, Period 2 focuses on applying your design to build a real personal website on <strong>Google Sites</strong>, testing usability as a visitor, and tracking your 4-stage Open Class Evidence of Learning.
+          <span class="th-sub">คาบที่ 2: การนำแนวคิดจากต้นแบบ AI ไปพัฒนาจริงบน Google Sites การตรวจสอบปรับปรุง และเกณฑ์การประเมินผลงาน 100 คะแนน</span>
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Google Sites Capabilities & Period 2 Guide -->
+        <div class="card">
+          <h3 class="card-title">Google Sites Tools & Capabilities (เครื่องมือใน Google Sites)</h3>
+          <p>
+            You do not need to copy the AI prototype identically—adapt your design to match Google Sites' built-in tools and embed capabilities:
+            <span class="th-sub">ไม่จำเป็นต้องคัดลอกต้นแบบทั้งหมด แต่สามารถปรับเปลี่ยนรูปแบบให้เหมาะสมกับเครื่องมือของ Google Sites</span>
+          </p>
+          <ul>
+            <li>
+              <strong>Button (ปุ่ม):</strong> Create interactive buttons linking to subpages or external resources.
+              <span class="th-sub">สร้างปุ่มสำหรับเชื่อมโยงไปยังหน้าเว็บหรือแหล่งข้อมูลอื่น</span>
+            </li>
+            <li>
+              <strong>Link (ลิงก์):</strong> Connect text or images to related content sections.
+              <span class="th-sub">เชื่อมโยงข้อความหรือรูปภาพไปยังเนื้อหาที่เกี่ยวข้อง</span>
+            </li>
+            <li>
+              <strong>Image Gallery / Carousel (แกลเลอรีรูปภาพ):</strong> Present multiple photos for visitors to browse.
+              <span class="th-sub">นำเสนอภาพหลายภาพเพื่อให้ผู้เข้าชมเลือกดู</span>
+            </li>
+            <li>
+              <strong>Collapsible Group / Embed (การฝังเนื้อหา):</strong> Use Collapsible text or Embed external interactive blocks (such as Quizzes, Tabs, or custom HTML snippets).
+              <span class="th-sub">องค์ประกอบบางรูปแบบ เช่น Accordion, Quiz หรือ Tabs สามารถใช้เครื่องมือเสริมหรือการฝังเนื้อหา (Embed) ใน Google Sites</span>
+            </li>
+          </ul>
+
+          <h4 style="margin-top:20px;">Visitor Testing & Improvement Checklist (ขั้นที่ 3 ทดสอบและปรับปรุงเว็บไซต์):</h4>
+          <label class="checklist-item">
+            <input type="checkbox" class="test-check">
+            <span>
+              <strong>1. Functional Check:</strong> Do all interactive elements work as intended?
+              <span class="th-sub">องค์ประกอบเชิงโต้ตอบสามารถทำงานได้จริงหรือไม่</span>
+            </span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="test-check">
+            <span>
+              <strong>2. System Response Check:</strong> When a visitor clicks or selects, does the system respond properly?
+              <span class="th-sub">เมื่อผู้ใช้งานคลิกหรือเลือก ระบบตอบสนองตามที่ออกแบบไว้หรือไม่</span>
+            </span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="test-check">
+            <span>
+              <strong>3. Clear Instructions:</strong> Does the visitor easily understand how to use the site (with clear labels/icons)?
+              <span class="th-sub">ผู้เข้าชมเข้าใจวิธีใช้งานหรือไม่ (มีคำแนะนำหรือสัญลักษณ์ที่ชัดเจน)</span>
+            </span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" class="test-check">
+            <span>
+              <strong>4. Layout & Usability:</strong> Are the content and interactive elements well-organized and easy to use?
+              <span class="th-sub">เนื้อหาและองค์ประกอบต่าง ๆ จัดวางเหมาะสมและใช้งานสะดวกหรือไม่</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- 100-Point Rubric & 2-Period Timeline + Open Class Evidence -->
+        <div>
+          <div class="card">
+            <h3 class="card-title">
+              <span>Assessment Rubric (เกณฑ์ประเมินผลงาน 100 คะแนน)</span>
+              <span class="badge">Part 6</span>
+            </h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Evaluation Criterion (รายการประเมิน)</th>
+                    <th style="text-align:right;">Score (คะแนน)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1. Selecting Interactive Elements suitable for content (เลือก Interactive เหมาะสมกับเนื้อหา)</td>
+                    <td style="text-align:right; font-weight:700;">20</td>
+                  </tr>
+                  <tr>
+                    <td>2. Writing the AI Prompt & designing the prototype (การเขียน Prompt และออกแบบต้นแบบ)</td>
+                    <td style="text-align:right; font-weight:700;">20</td>
+                  </tr>
+                  <tr>
+                    <td>3. Functionality of Interactive Elements (การทำงานขององค์ประกอบ Interactive)</td>
+                    <td style="text-align:right; font-weight:700;">30</td>
+                  </tr>
+                  <tr>
+                    <td>4. Visual design & ease of use / Usability (การออกแบบและความสะดวกในการใช้งาน)</td>
+                    <td style="text-align:right; font-weight:700;">20</td>
+                  </tr>
+                  <tr>
+                    <td>5. Testing and improving the work (การทดสอบและปรับปรุงผลงาน)</td>
+                    <td style="text-align:right; font-weight:700;">10</td>
+                  </tr>
+                  <tr style="background:var(--brand-fill);">
+                    <td><strong>Total Score (รวม)</strong></td>
+                    <td style="text-align:right; font-weight:800; color:var(--brand-primary);">100</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">
+              <span>Open Class: 4 Stages of Evidence of Learning</span>
+              <span class="badge">Part 7</span>
+            </h3>
+            <ol style="margin:0; padding-left:20px;">
+              <li style="margin-bottom:8px;">
+                <strong>Before Learning (ก่อนเรียน):</strong> Personal Website <em>Site Map</em> designed by the student.
+                <span class="th-sub">Site Map ของ Personal Website ที่นักเรียนออกแบบไว้</span>
+              </li>
+              <li style="margin-bottom:8px;">
+                <strong>During Learning (ระหว่างเรียน):</strong> Interactive Element Analysis Worksheet & Student-written <em>Prompt</em>.
+                <span class="th-sub">ใบงานวิเคราะห์ Interactive และ Prompt ที่นักเรียนเขียน</span>
+              </li>
+              <li style="margin-bottom:8px;">
+                <strong>After Using AI (หลังใช้ AI):</strong> Screenshot of the AI Website Prototype & evidence of Prompt refinement.
+                <span class="th-sub">ภาพต้นแบบเว็บไซต์และหลักฐานการปรับปรุง Prompt</span>
+              </li>
+              <li>
+                <strong>After Completing Lesson (หลังจบบทเรียน):</strong> Published <em>Google Sites Link</em> applying the interactive concepts.
+                <span class="th-sub">ลิงก์ Google Sites ที่นักเรียนนำแนวคิดไปพัฒนาจริง</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Period Lesson Schedule Summary Table -->
+      <div class="card">
+        <h3 class="card-title">2-Period Activity Schedule Summary (สรุปภาพรวมการจัดกิจกรรม 2 คาบ — 100 นาที)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Period (คาบ)</th>
+                <th>Learning Stage / Activity (ขั้นตอนการจัดการเรียนรู้)</th>
+                <th style="text-align:right;">Duration (เวลา)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Period 1</td>
+                <td>Step 1: Engagement — Compare Static vs. Interactive Websites (นำเข้าสู่บทเรียน)</td>
+                <td style="text-align:right;">5 mins (5 นาที)</td>
+              </tr>
+              <tr>
+                <td>Period 1</td>
+                <td>Step 2: Learn Concepts & 5 Types of Interactive Elements (เรียนรู้แนวคิดและ Interactive Elements 5 รูปแบบ)</td>
+                <td style="text-align:right;">10 mins (10 นาที)</td>
+              </tr>
+              <tr>
+                <td>Period 1</td>
+                <td>Step 3: Think & Design — Analyze Personal Site Map & Select Elements (วิเคราะห์และออกแบบเว็บไซต์)</td>
+                <td style="text-align:right;">7 mins (7 นาที)</td>
+              </tr>
+              <tr>
+                <td>Period 1</td>
+                <td>Step 4: Create with AI — Write Prompt & Prototype with Canva AI / Canva Code (สร้างต้นแบบด้วย AI)</td>
+                <td style="text-align:right;">20 mins (20 นาที)</td>
+              </tr>
+              <tr>
+                <td>Period 1</td>
+                <td>Step 5: Reflection — Present AI Prototype & Discuss Suitability (สรุปและสะท้อนการเรียนรู้)</td>
+                <td style="text-align:right;">8 mins (8 นาที)</td>
+              </tr>
+              <tr>
+                <td>Period 2</td>
+                <td>Step 1: Review & Goal Setting — Review Prototype & Site Map (ทบทวนและกำหนดเป้าหมาย)</td>
+                <td style="text-align:right;">5 mins (5 นาที)</td>
+              </tr>
+              <tr>
+                <td>Period 2</td>
+                <td>Step 2: Website Development — Build Interactive Webpage on Google Sites (ลงมือพัฒนาเว็บไซต์)</td>
+                <td style="text-align:right;">30 mins (30 นาที)</td>
+              </tr>
+              <tr>
+                <td>Period 2</td>
+                <td>Step 3: Testing & Improvement — Roleplay Visitor & Refine Usability (ทดสอบและปรับปรุง)</td>
+                <td style="text-align:right;">10 mins (10 นาที)</td>
+              </tr>
+              <tr>
+                <td>Period 2</td>
+                <td>Step 4: Presentation & Evaluation — Share Link & Reflect (นำเสนอและประเมินผลงาน)</td>
+                <td style="text-align:right;">5 mins (5 นาที)</td>
+              </tr>
+              <tr style="background:var(--brand-fill);">
+                <td colspan="2"><strong>Total Duration (รวมเวลาทั้งหมด)</strong></td>
+                <td style="text-align:right; font-weight:800;">100 mins (100 นาที)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 1. Bilingual Thai Subtitle Toggle
+    const toggleLangBtn = document.getElementById('toggleLangBtn');
+    toggleLangBtn.addEventListener('click', () => {
+      const isHidden = document.body.classList.toggle('hide-th');
+      toggleLangBtn.setAttribute('aria-pressed', String(!isHidden));
+      toggleLangBtn.innerHTML = isHidden
+        ? '<span>🌐 Thai Subtitle Support: OFF (English Only)</span>'
+        : '<span>🌐 Thai Subtitle Support: ON</span>';
+    });
+
+    // 2. Top-level Module Navigation
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const modulePanels = document.querySelectorAll('.module-panel');
+
+    navTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('data-module');
+        navTabs.forEach(t => t.classList.remove('active'));
+        modulePanels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const panel = document.getElementById(targetId);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    // 3. Module 1: 3-Part Interactive Loop Simulator
+    const loopScenarios = {
+      artist: {
+        action: "User clicks on the Artist's profile photo. (ผู้ใช้คลิกภาพศิลปิน)",
+        response: "Website processes the command and opens the artist biography panel. (เว็บไซต์แสดงรายละเอียดประวัติศิลปิน)",
+        feedback: "User sees the expanded biography and understands their click revealed more info. (ผู้ใช้สามารถอ่านข้อมูลเพิ่มเติมได้)"
+      },
+      quiz: {
+        action: "User selects an answer choice and clicks Submit in the Quiz. (ผู้ใช้เลือกคำตอบและกดปุ่มส่งคำตอบ)",
+        response: "System evaluates the selected choice against the correct key and calculates the score. (ระบบประมวลผลตรวจคำตอบและคำนวณคะแนน)",
+        feedback: "User sees 'Correct! +1 Point' and the total score explanation. (ผู้ใช้เห็นผลแจ้งว่าถูกหรือผิดพร้อมคะแนนรวม)"
+      },
+      slider: {
+        action: "User clicks the Next arrow button on the Image Carousel. (ผู้ใช้คลิกปุ่มลูกศรเลื่อนภาพ)",
+        response: "System transitions the display frame to show the next concert photo. (ระบบเปลี่ยนไปแสดงภาพถัดไปในพื้นที่เดิม)",
+        feedback: "User sees the new image, updated caption, and highlighted position dot. (ผู้ใช้เห็นภาพใหม่พร้อมคำอธิบายและจุดลำดับภาพเปลี่ยนไป)"
+      }
+    };
+
+    const loopBtns = document.querySelectorAll('.loop-trigger-btn');
+    loopBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        loopBtns.forEach(b => {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-secondary');
+        });
+        btn.classList.remove('btn-secondary');
+        btn.classList.add('btn-primary');
+
+        const key = btn.getAttribute('data-scenario');
+        const data = loopScenarios[key];
+        if (data) {
+          document.getElementById('loopActionText').textContent = data.action;
+          document.getElementById('loopResponseText').textContent = data.response;
+          document.getElementById('loopFeedbackText').textContent = data.feedback;
+        }
+      });
+    });
+
+    // 4. Module 2: 5 Interactive Elements Sub-tabs
+    const subTabBtns = document.querySelectorAll('.sub-tabs .sub-tab-btn');
+    const sandboxPanes = document.querySelectorAll('.sandbox-pane');
+
+    subTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-pane');
+        subTabBtns.forEach(b => b.classList.remove('active'));
+        sandboxPanes.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const pane = document.getElementById(target);
+        if (pane) pane.classList.add('active');
+      });
+    });
+
+    // 4a. Sandbox Carousel Demo
+    const labSlides = [
+      {
+        icon: "🎸",
+        category: "Artist Website Example (เว็บไซต์แนะนำศิลปิน)",
+        title: "Slide 1: Live Acoustic Session",
+        desc: "Showcasing multiple artist performance photos in a single compact area."
+      },
+      {
+        icon: "⚽",
+        category: "Sports Website Example (เว็บไซต์กีฬา)",
+        title: "Slide 2: Championship Final Match",
+        desc: "Highlighting tournament action moments without making the webpage overly long."
+      },
+      {
+        icon: "🎬",
+        category: "Series Website Example (เว็บไซต์ซีรีส์)",
+        title: "Slide 3: Featured Character Posters",
+        desc: "Letting fans cycle through official character posters using arrows or dots."
+      }
+    ];
+    let labSlideIdx = 0;
+
+    function renderLabSlide(idx) {
+      labSlideIdx = (idx + labSlides.length) % labSlides.length;
+      const item = labSlides[labSlideIdx];
+      document.getElementById('labSlideIcon').textContent = item.icon;
+      document.getElementById('labSlideCategory').textContent = item.category;
+      document.getElementById('labSlideTitle').textContent = item.title;
+      document.getElementById('labSlideDesc').textContent = item.desc;
+      document.querySelectorAll('#labSlideDots .carousel-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === labSlideIdx);
+      });
+    }
+
+    document.getElementById('labPrevSlide').addEventListener('click', () => renderLabSlide(labSlideIdx - 1));
+    document.getElementById('labNextSlide').addEventListener('click', () => renderLabSlide(labSlideIdx + 1));
+    document.querySelectorAll('#labSlideDots .carousel-dot').forEach(dot => {
+      dot.addEventListener('click', () => renderLabSlide(Number(dot.getAttribute('data-idx'))));
+    });
+
+    // 4b. Sandbox Accordion Demo
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.parentElement;
+        const isOpen = item.classList.toggle('open');
+        const icon = header.querySelector('.acc-icon');
+        if (icon) icon.textContent = isOpen ? '−' : '+';
+      });
+    });
+
+    // 4c. Sandbox Interactive Cards Demo
+    document.querySelectorAll('.interactive-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('expanded');
+      });
+    });
+
+    // 4d. Sandbox Quick Quiz Demo
+    document.querySelectorAll('.sandbox-quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isCorrect = btn.getAttribute('data-correct') === 'true';
+        const fb = document.getElementById('sandboxQuizFeedback');
+        fb.style.display = 'block';
+        if (isCorrect) {
+          fb.className = 'status-banner status-success';
+          fb.textContent = '✅ Correct! Image Slider / Carousel displays multiple photos in the same space. (ถูกต้อง! แถบเลื่อนภาพช่วยแสดงภาพหลายภาพในพื้นที่เดียวกัน)';
+        } else {
+          fb.className = 'status-banner status-warn';
+          fb.textContent = '💡 Try again! Think about which element uses Next/Previous buttons to slide photos. (ลองใหม่อีกครั้ง!)';
+        }
+      });
+    });
+
+    // 4e. Sandbox Mini Tabs Demo
+    const miniTabs = document.querySelectorAll('.demo-mini-tab');
+    const miniContents = document.querySelectorAll('.mini-tab-content');
+    miniTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        miniTabs.forEach(t => t.classList.remove('active'));
+        miniContents.forEach(c => c.style.display = 'none');
+        tab.classList.add('active');
+        const target = document.getElementById(tab.getAttribute('data-target'));
+        if (target) target.style.display = 'block';
+      });
+    });
+
+    // 4f. Part 3.4 Matching Exercise
+    document.getElementById('checkMatchBtn').addEventListener('click', () => {
+      const selects = document.querySelectorAll('.match-select');
+      let correctCount = 0;
+      selects.forEach(sel => {
+        const expected = sel.getAttribute('data-answer');
+        const row = sel.closest('.match-row');
+        const fb = row.querySelector('.match-feedback');
+        if (sel.value === expected) {
+          correctCount++;
+          sel.style.borderColor = '#137333';
+          fb.style.color = '#137333';
+          fb.innerHTML = '✅ <strong>Correct Match!</strong> (' + expected + ')';
+        } else {
+          sel.style.borderColor = '#C5221F';
+          fb.style.color = '#C5221F';
+          fb.innerHTML = '❌ Try checking the suitability for this content type.';
+        }
+      });
+      const scoreSpan = document.getElementById('matchScoreResult');
+      scoreSpan.textContent = `Score: ${correctCount} / ${selects.length} Correct`;
+      scoreSpan.style.color = correctCount === selects.length ? '#137333' : '#B06000';
+    });
+
+    document.getElementById('resetMatchBtn').addEventListener('click', () => {
+      document.querySelectorAll('.match-select').forEach(sel => {
+        sel.value = '';
+        sel.style.borderColor = '';
+      });
+      document.getElementById('matchScoreResult').textContent = '';
+    });
+
+    // 5. Module 3: AI Prompt Builder & Master Example Loader
+    const pFields = {
+      role: document.getElementById('pRole'),
+      objective: document.getElementById('pObjective'),
+      content: document.getElementById('pContent'),
+      interaction: document.getElementById('pInteraction'),
+      design: document.getElementById('pDesign'),
+      requirement: document.getElementById('pRequirement')
+    };
+
+    function updatePromptPreview() {
+      const role = pFields.role.value.trim() || '[Specify Role]';
+      const obj = pFields.objective.value.trim() || '[Specify Objective & Website Title]';
+      const content = pFields.content.value.trim() || '[Specify Content & Target Audience]';
+      const inter = pFields.interaction.value.trim() || '[Select Interactive Element(s)]';
+      const design = pFields.design.value.trim() || '[Specify Visual Design & Colors]';
+      const req = pFields.requirement.value.trim() || '[Specify Functional Requirements]';
+
+      const promptText =
+`Role: You are an ${role}.
+Objective: ${obj}
+Content & Target Audience: ${content}
+Interactive Elements (Interaction): Include working ${inter}.
+Visual Design: ${design}
+Functional Requirements: ${req}
+Please build a real, functional Single Page Interactive Website prototype (not a static image mockup).`;
+
+      document.getElementById('compiledPromptOutput').textContent = promptText;
+    }
+
+    document.getElementById('generatePromptBtn').addEventListener('click', updatePromptPreview);
+
+    document.getElementById('loadMasterPromptBtn').addEventListener('click', () => {
+      pFields.role.value = 'Expert Web Designer & Web Developer specializing in UX/UI Design, Information Architecture, and Interactive Websites';
+      pFields.objective.value = 'Create a Single Page Interactive Website prototype titled "MUSIC WORLD – โลกแห่งเสียงเพลง" introducing artists, albums, concert photos, and music activities';
+      pFields.content.value = '7 sections for teenagers & students who love music: 1. Header & Nav (HOME, ARTIST, GALLERY, ALBUMS, QUIZ), 2. Hero ("DISCOVER THE WORLD OF MUSIC" + EXPLORE NOW button), 3. 3 Featured Artists, 4. 4-Photo Gallery, 5. 4 Music Albums, 6. Music Info Topics, 7. 3-Question Music Quiz';
+      pFields.interaction.value = 'All 5 Interactive Elements: Image Slider/Carousel, Accordion, Interactive Cards, Interactive Quiz (3 questions), and Tabs/Navigation';
+      pFields.design.value = 'Modern Music Website style using dark black/charcoal tones with purple and pink accent colors, readable typography, and balanced spacing';
+      pFields.requirement.value = 'Every navigation menu, button, image slider, interactive card, accordion, and quiz must respond and work in real time';
+      updatePromptPreview();
+    });
+
+    document.getElementById('clearPromptBtn').addEventListener('click', () => {
+      Object.values(pFields).forEach(el => { el.value = ''; });
+      document.getElementById('compiledPromptOutput').textContent = 'Complete the fields above (or click "Load MUSIC WORLD Master Example") to generate your structured AI prompt.';
+    });
+
+    // 6. Module 4: "MUSIC WORLD" Live Prototype Interactions
+    // 6a. Navigation Menu smooth scroll & active highlight
+    document.querySelectorAll('.mw-nav .mw-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mw-nav .mw-nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const targetId = btn.getAttribute('data-mw-target');
+        const sec = document.getElementById(targetId);
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // 6b. Hero "EXPLORE NOW" Button scrolls to Artist section
+    document.getElementById('mwExploreBtn').addEventListener('click', () => {
+      const sec = document.getElementById('mw-sec-artist');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // 6c. Section 3: Artist Introduction Cards (click to toggle details) & Genre Tabs
+    document.querySelectorAll('.mw-artist-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const extra = card.querySelector('.mw-artist-extra');
+        if (extra) {
+          extra.style.display = extra.style.display === 'none' ? 'block' : 'none';
+        }
+      });
+    });
+
+    document.querySelectorAll('.mw-artist-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.mw-artist-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const genre = tab.getAttribute('data-genre');
+        document.querySelectorAll('.mw-artist-card').forEach(card => {
+          if (genre === 'all' || card.getAttribute('data-genre') === genre) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 6d. Section 4: Artist Gallery Carousel (4 Photos)
+    const mwGalleryItems = [
+      {
+        emoji: "🌟",
+        bg: "linear-gradient(135deg,#4C1D95,#BE185D)",
+        title: "1. Main Stage World Tour Opening Night",
+        desc: "Luna Vibe performing 'Neon Starlight' with synchronized interactive LED wristbands for 15,000 fans."
+      },
+      {
+        emoji: "🎸",
+        bg: "linear-gradient(135deg,#1E3A8A,#0D9488)",
+        title: "2. Acoustic Rooftop Sunset Session",
+        desc: "The Horizon Echo recording an unplugged version of 'Midnight Highway' at golden hour."
+      },
+      {
+        emoji: "🎹",
+        bg: "linear-gradient(135deg,#78350F,#B91C1C)",
+        title: "3. Studio Behind-the-Scenes Recording",
+        desc: "Kira Soul arranging soulful vocal harmonies and vintage synthesizer layers in the studio."
+      },
+      {
+        emoji: "🎆",
+        bg: "linear-gradient(135deg,#312E81,#701A75)",
+        title: "4. Youth Music Festival Grand Finale",
+        desc: "All three featured artists uniting on stage for the 'Future Pulse Live' collaborative encore."
+      }
+    ];
+    let mwGalIdx = 0;
+
+    function renderMwGallery(idx) {
+      mwGalIdx = (idx + mwGalleryItems.length) % mwGalleryItems.length;
+      const item = mwGalleryItems[mwGalIdx];
+      const visual = document.getElementById('mwGalleryVisual');
+      visual.style.background = item.bg;
+      document.getElementById('mwGalleryEmoji').textContent = item.emoji;
+      document.getElementById('mwGalleryStepTag').textContent = `Photo ${mwGalIdx + 1} of ${mwGalleryItems.length}`;
+      document.getElementById('mwGalleryTitle').textContent = item.title;
+      document.getElementById('mwGalleryDesc').textContent = item.desc;
+      document.querySelectorAll('#mwGalDots .carousel-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === mwGalIdx);
+      });
+    }
+
+    document.getElementById('mwGalPrev').addEventListener('click', () => renderMwGallery(mwGalIdx - 1));
+    document.getElementById('mwGalNext').addEventListener('click', () => renderMwGallery(mwGalIdx + 1));
+    document.querySelectorAll('#mwGalDots .carousel-dot').forEach(dot => {
+      dot.addEventListener('click', () => renderMwGallery(Number(dot.getAttribute('data-gidx'))));
+    });
+
+    // 6e. Section 5: Music Albums Interactive Cards (click to reveal release year, genre, info)
+    document.querySelectorAll('.mw-album-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const extra = card.querySelector('.mw-album-extra');
+        if (extra) {
+          extra.style.display = extra.style.display === 'none' ? 'block' : 'none';
+        }
+      });
+    });
+
+    // 6f. Section 6: Music Information Accordion
+    document.querySelectorAll('.mw-acc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const symbol = btn.querySelector('.mw-acc-symbol');
+        const isOpen = panel.style.display === 'block';
+        panel.style.display = isOpen ? 'none' : 'block';
+        if (symbol) symbol.textContent = isOpen ? '+' : '−';
+      });
+    });
+
+    // 6g. Section 7: 3-Question Music Quiz
+    const mwAnswers = { mwq1: 'a', mwq2: 'b', mwq3: 'b' };
+    const mwExplanations = {
+      mwq1: 'Luna Vibe is the featured Synth-Pop artist behind the album "NEON SYMPHONY".',
+      mwq2: 'Image Slider / Carousel lets visitors cycle through multiple photos in the same space.',
+      mwq3: 'An Accordion expands content when clicked and collapses it when clicked again.'
+    };
+
+    document.getElementById('mwSubmitQuizBtn').addEventListener('click', () => {
+      let score = 0;
+      Object.keys(mwAnswers).forEach(qName => {
+        const selected = document.querySelector(`input[name="${qName}"]:checked`);
+        const fb = document.getElementById(`${qName}Feedback`);
+        fb.style.display = 'block';
+        if (selected && selected.value === mwAnswers[qName]) {
+          score++;
+          fb.style.color = '#86EFAC';
+          fb.textContent = `✅ Correct! ${mwExplanations[qName]}`;
+        } else {
+          fb.style.color = '#FCA5A5';
+          fb.textContent = `❌ Incorrect. Hint: ${mwExplanations[qName]}`;
+        }
+      });
+
+      const totalBox = document.getElementById('mwQuizTotalBox');
+      totalBox.style.display = 'block';
+      let msg = '';
+      if (score === 3) {
+        msg = '🎉 Excellent! Perfect 3/3! You mastered both the MUSIC WORLD content and Interactive Website elements!';
+      } else if (score === 2) {
+        msg = '👍 Great job! You scored 2/3! Review the feedback above to get a perfect score.';
+      } else {
+        msg = '💡 Good effort! Explore the sections above and try the quiz again to boost your score.';
+      }
+      totalBox.innerHTML = `<strong>Total Quiz Score (คะแนนรวม): ${score} / 3</strong><br>${msg}`;
+    });
+
+    document.getElementById('mwResetQuizBtn').addEventListener('click', () => {
+      ['mwq1', 'mwq2', 'mwq3'].forEach(qName => {
+        document.querySelectorAll(`input[name="${qName}"]`).forEach(r => { r.checked = false; });
+        const fb = document.getElementById(`${qName}Feedback`);
+        if (fb) fb.style.display = 'none';
+      });
+      document.getElementById('mwQuizTotalBox').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
